@@ -1,0 +1,8 @@
+rumps>=0.4
+pynput>=1.7
+sounddevice>=0.5
+numpy>=2.0
+faster-whisper>=1.1
+pyobjc-framework-Cocoa>=10.0
+pyobjc-framework-Quartz>=10.0
+pytest>=8.0
