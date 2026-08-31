@@ -4,9 +4,10 @@ Offline push-to-talk dictation for macOS. Hold right ⌥, speak
 German or English, release — cleaned-up text is pasted into the active app.
 Whisper + rule-based cleanup. No cloud.
 
-On Apple Silicon the transcriber runs on the GPU via
-[mlx-whisper](https://pypi.org/project/mlx-whisper/) (installed automatically);
-on Intel Macs it falls back to faster-whisper (CPU int8).
+On Apple Silicon the transcriber runs on the GPU — NVIDIA's Parakeet TDT via
+[parakeet-mlx](https://pypi.org/project/parakeet-mlx/) or Whisper via
+[mlx-whisper](https://pypi.org/project/mlx-whisper/) (both installed
+automatically); on Intel Macs it falls back to faster-whisper (CPU int8).
 
 ## Setup
 
@@ -50,18 +51,22 @@ Grant Microphone + Accessibility permission to your terminal in this case.
 ## Config — ~/.config/flowlocal/config.toml
 
     hotkey = "alt_r"        # alt_r | cmd_r | ctrl_r | f13
-    model = "small"         # small (fast) | turbo (better)
-    language = "auto"       # auto | de | en — pinning skips detection (faster);
-                            # also switchable via the menu bar ("Sprache")
+    model = "small"         # parakeet (fastest) | small | turbo (best Whisper)
+    language = "auto"       # auto | de | en — pins Whisper's detection (faster)
+                            # and filler-word cleanup; switchable via the menu
+                            # bar ("Sprache"). parakeet always auto-detects.
     mic_device = ""         # substring of an input device name (e.g. your
                             # headset); empty = system default
     sounds = false
     ollama_enabled = false  # optional backtracking cleanup, adds latency
     ollama_model = "qwen3:4b"
 
-Measured on an M-series Mac with MLX (11.5 s sample): `small` ≈ 0.6 s,
-`turbo` (large-v3-turbo) ≈ 1.4 s. Recommendation on Apple Silicon: `turbo` —
-best quality, still near-instant. On Intel (CPU fallback) stick with `small`.
+Measured on an M-series Mac with MLX (11.5 s sample): `parakeet` ≈ 0.15 s,
+`small` ≈ 0.6 s, `turbo` (large-v3-turbo) ≈ 1.4 s. Recommendation on Apple
+Silicon: `parakeet` — near-instant, 25 European languages. Caveat: the
+dictionary's "known terms" hints only condition Whisper models; the
+replacement rules work with every backend. On Intel (CPU fallback) use
+`small` — `parakeet` needs Apple Silicon and degrades to `small` there.
 
 ## Dictionary — ~/.config/flowlocal/dictionary.txt
 

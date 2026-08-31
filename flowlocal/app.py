@@ -1,6 +1,7 @@
 """FlowLocal menu bar app: wires hotkey → recorder → whisper → cleanup → paste."""
 import subprocess
 import threading
+import traceback
 
 import numpy as np
 import rumps
@@ -83,6 +84,7 @@ class FlowLocalApp(rumps.App):
             self.transcriber = Transcriber(self.cfg.model)
             self.transcriber.warm_up()
         except Exception as exc:
+            traceback.print_exc()
             self._set_title("⚠️")
             _notify("FlowLocal", f"Modell konnte nicht geladen werden: {exc}")
             return
@@ -143,6 +145,7 @@ class FlowLocalApp(rumps.App):
                         "Sicheres Feld — Text in Zwischenablage, ⌘V drücken.",
                     )
         except Exception as exc:  # never kill the app from the worker
+            traceback.print_exc()
             _notify("FlowLocal", f"Fehler: {exc}")
         finally:
             self._busy = False
