@@ -2,7 +2,11 @@
 
 Offline push-to-talk dictation for macOS. Hold right ⌥, speak
 German or English, release — cleaned-up text is pasted into the active app.
-Whisper (faster-whisper, CPU int8) + rule-based cleanup. No cloud.
+Whisper + rule-based cleanup. No cloud.
+
+On Apple Silicon the transcriber runs on the GPU via
+[mlx-whisper](https://pypi.org/project/mlx-whisper/) (installed automatically);
+on Intel Macs it falls back to faster-whisper (CPU int8).
 
 ## Setup
 
@@ -46,16 +50,18 @@ Grant Microphone + Accessibility permission to your terminal in this case.
 ## Config — ~/.config/flowlocal/config.toml
 
     hotkey = "alt_r"        # alt_r | cmd_r | ctrl_r | f13
-    model = "small"         # small (fast) | turbo (better, slower)
-    language = "auto"       # auto | de | en — pinning skips detection (~2x faster);
+    model = "small"         # small (fast) | turbo (better)
+    language = "auto"       # auto | de | en — pinning skips detection (faster);
                             # also switchable via the menu bar ("Sprache")
+    mic_device = ""         # substring of an input device name (e.g. your
+                            # headset); empty = system default
     sounds = false
     ollama_enabled = false  # optional backtracking cleanup, adds latency
     ollama_model = "qwen3:4b"
 
-Measured on this machine (~4 s sample): `small` ≈ 2 s model load, 3.5-4 s
-transcribe. `turbo` ≈ 7 s model load, 15-22 s transcribe. Recommendation:
-keep `small` as the default — use `turbo` only if you accept the wait.
+Measured on an M-series Mac with MLX (11.5 s sample): `small` ≈ 0.6 s,
+`turbo` (large-v3-turbo) ≈ 1.4 s. Recommendation on Apple Silicon: `turbo` —
+best quality, still near-instant. On Intel (CPU fallback) stick with `small`.
 
 ## Dictionary — ~/.config/flowlocal/dictionary.txt
 

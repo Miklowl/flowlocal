@@ -3,6 +3,7 @@ pynput>=1.7
 sounddevice>=0.5
 numpy>=2.0
 faster-whisper>=1.1
+mlx-whisper>=0.4; platform_machine == "arm64" and sys_platform == "darwin"
 pyobjc-framework-Cocoa>=10.0
 pyobjc-framework-Quartz>=10.0
 pytest>=8.0
